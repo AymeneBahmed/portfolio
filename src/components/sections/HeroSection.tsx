@@ -19,12 +19,12 @@ export default function HeroSection() {
   const socials = [
     {
       Icon: MailIcon,
-      href: "mailto:aymene.bahmed.dz@gmail.com",
+      href: "mailto:aymene.bahmed.dev@gmail.com",
       ariaLabel: "Send email to Aymene Bahmed",
     },
     {
       Icon: FaLinkedin,
-      href: "https://www.linkedin.com/in/aymene-abderrahmene-bahmed-87154635a",
+      href: "https://www.linkedin.com/in/aymene-bahmed-87154635a/",
       ariaLabel: "Open Aymene Bahmed LinkedIn",
     },
     {
