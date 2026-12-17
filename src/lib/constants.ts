@@ -267,4 +267,8 @@ export const COLOR_THEMES = [
   "dark-indigo",
   "dark-purple",
   "dark-fuchsia",
-];
+] as const;
+
+export const defaultLightTheme: (typeof COLOR_THEMES)[number] = "blue";
+export const defaultDarkTheme: (typeof COLOR_THEMES)[number] =
+  "dark-neon-green";

@@ -6,7 +6,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     <NextThemesProvider
       attribute="data-theme"
       disableTransitionOnChange
-      themes={COLOR_THEMES}
+      themes={[...COLOR_THEMES]}
     >
       {children}
     </NextThemesProvider>
