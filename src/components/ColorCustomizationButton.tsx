@@ -19,17 +19,21 @@ export default function ColorCustomizationButton() {
   );
 
   useEffect(() => {
-    if (!theme) {
+    const selectedTheme = COLOR_THEMES.find(
+      (colorTheme) => colorTheme === theme,
+    );
+
+    if (!selectedTheme) {
       return;
     }
 
     // Remember last-used themes per scheme when theme changes
-    if (isDark) {
-      localStorage.setItem("last-used-dark-theme", theme);
+    if (selectedTheme.startsWith("dark")) {
+      localStorage.setItem("last-used-dark-theme", selectedTheme);
     } else {
-      localStorage.setItem("last-used-light-theme", theme);
+      localStorage.setItem("last-used-light-theme", selectedTheme);
     }
-  }, [theme, isDark]);
+  }, [theme]);
 
   useEffect(() => {
     const shouldShuffle = localStorage.getItem("shuffle");
