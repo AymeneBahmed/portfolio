@@ -5,7 +5,11 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { MotionConfig } from "motion/react";
-import { COLOR_THEMES } from "@/lib/constants";
+import {
+  COLOR_THEMES,
+  defaultDarkTheme,
+  defaultLightTheme,
+} from "@/lib/constants";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -28,6 +32,8 @@ export default function RootLayout({
   const darkThemes = JSON.stringify(
     COLOR_THEMES.filter((theme) => theme.startsWith("dark")),
   );
+  const defaultLightThemeJson = JSON.stringify(defaultLightTheme);
+  const defaultDarkThemeJson = JSON.stringify(defaultDarkTheme);
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -39,24 +45,22 @@ export default function RootLayout({
               try {
                 const storedTheme = localStorage.getItem("theme");
                 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const allowedLightThemes = ${lightThemes};
+                const allowedDarkThemes = ${darkThemes};
                 
-                if (storedTheme?.startsWith("dark") || (!storedTheme && prefersDark)) {
-                  const allowedDarkThemes = ${darkThemes};
-
+                if (storedTheme?.startsWith("dark") || ((!storedTheme || storedTheme === "system") && prefersDark)) {
                   if (allowedDarkThemes.includes(storedTheme)) {
                     document.documentElement.setAttribute("data-theme", storedTheme);
                   } else {
-                    localStorage.setItem("theme", allowedDarkThemes[0]);
-                    localStorage.setItem("last-used-dark-theme", allowedDarkThemes[0]);
+                    localStorage.setItem("theme", ${defaultDarkThemeJson});
+                    localStorage.setItem("last-used-dark-theme", ${defaultDarkThemeJson});
                   }
                 } else {
-                  const allowedLightThemes = ${lightThemes};
-
                   if (allowedLightThemes.includes(storedTheme)) {
                     document.documentElement.setAttribute("data-theme", storedTheme)
                   } else {
-                    localStorage.setItem("theme", allowedLightThemes[0]);
-                    localStorage.setItem("last-used-light-theme", allowedLightThemes[0]);
+                    localStorage.setItem("theme", ${defaultLightThemeJson});
+                    localStorage.setItem("last-used-light-theme", ${defaultLightThemeJson});
                   }
                 }
 
@@ -64,11 +68,11 @@ export default function RootLayout({
                 const storedLightTheme = localStorage.getItem("last-used-light-theme");
                 const storedDarkTheme = localStorage.getItem("last-used-dark-theme");
 
-                if (!storedLightTheme) {
-                  localStorage.setItem("last-used-light-theme", ${lightThemes}[0]);
+                if (!allowedLightThemes.includes(storedLightTheme)) {
+                  localStorage.setItem("last-used-light-theme", ${defaultLightThemeJson});
                 } 
-                if (!storedDarkTheme) {
-                  localStorage.setItem("last-used-dark-theme", ${darkThemes}[0]);
+                if (!allowedDarkThemes.includes(storedDarkTheme)) {
+                  localStorage.setItem("last-used-dark-theme", ${defaultDarkThemeJson});
                 }
               } catch {}
             `,
