@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader } from "../ui/card";
 import { motion, stagger, Variants } from "motion/react";
 

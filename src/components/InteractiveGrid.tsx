@@ -35,7 +35,7 @@ export function InteractiveGrid(): React.JSX.Element {
 
     let animationFrameId: number;
     let particles: Particle[] = [];
-    let waves: Wave[] = [];
+    const waves: Wave[] = [];
     const mouse: Mouse = { x: null, y: null, radius: 10000 }; // Slightly larger hover area for smoothness
 
     const interpolateColor = (

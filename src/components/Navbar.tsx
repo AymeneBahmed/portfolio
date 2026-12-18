@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import CustomizationButton from "./ColorCustomizationButton";
 
 const navLinks = ["about me", "tools", "projects"];
@@ -81,14 +81,14 @@ function VerticalNavbar({
   shouldShowVerticalNavbar: boolean;
   setShouldShowVerticalNavbar: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
-  const [isMounted, setIsMounted] = useState(false);
+  // Prevents hydration errors by ensuring this component only renders on the client side
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true, // Client snapshot
+    () => false, // Server snapshot (prevents document is undefined error)
+  );
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  // prevent document is undefined error
-  if (!isMounted) {
+  if (!isClient) {
     return null;
   }
 

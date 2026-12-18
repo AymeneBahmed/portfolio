@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 import ExportedImage from "next-image-export-optimizer";
-import { ImageProps } from "next/image";
 import Tilt from "react-parallax-tilt";
 
 export default function TechnologyCard({
