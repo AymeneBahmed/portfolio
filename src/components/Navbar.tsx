@@ -46,7 +46,7 @@ export default function Navbar() {
 
         <div
           className={cn(
-            "hidden w-[30%] cursor-pointer flex-nowrap justify-between min-[62.5rem]:flex",
+            "hidden w-[30%] cursor-pointer flex-nowrap justify-between text-lg min-[62.5rem]:flex",
             "forced-colors:min-w-92 forced-colors:gap-15 forced-colors:text-[LinkText] min-[51.25rem]:forced-colors:flex",
           )}
         >
