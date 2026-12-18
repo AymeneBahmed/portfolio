@@ -49,11 +49,6 @@ export default function HeroSection() {
       <div className="max-w-8xl mx-auto flex w-[90%] flex-col-reverse items-center justify-center gap-8 py-12 sm:px-8 md:py-0 lg:w-[70%] lg:flex-row min-[96.875rem]:justify-between">
         {/* Text side (left side of hero section) */}
         <div className="mt-0 md:mt-2">
-          <div className="flex w-fit items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 py-1 text-sm font-semibold text-green-700 dark:border-green-800 dark:bg-green-900/30 dark:text-green-300">
-            <div className="h-2 w-2 animate-pulse rounded-full bg-green-500 forced-colors:bg-[CanvasText]"></div>
-            <span>Available for work</span>
-          </div>
-
           <div className="mt-2 w-full md:w-160">
             <h1 className="text-3xl leading-12 font-bold tracking-wide text-pretty sm:text-4xl sm:leading-14 md:text-5xl md:leading-16">
               I am{" "}
