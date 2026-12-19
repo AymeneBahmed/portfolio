@@ -96,7 +96,7 @@ export default function HeroSection() {
               Get in touch:{" "}
             </motion.span>
 
-            <div className="flex gap-5">
+            <div className="flex gap-3">
               {socials.map(({ Icon, href, ariaLabel }, i) => (
                 <motion.a
                   key={i}
@@ -105,8 +105,8 @@ export default function HeroSection() {
                   rel="noopener noreferrer"
                   aria-label={ariaLabel}
                   className={cn(
-                    "border-primary hover:bg-primary group rounded-full border-2 bg-white p-1.5 transition-colors",
-                    "dark:hover:bg-primary dark:border-white dark:bg-transparent dark:hover:border-black",
+                    "hover:bg-primary group rounded-full border border-gray-800/30 bg-white p-2.25 backdrop-blur-sm transition-colors",
+                    "dark:hover:bg-primary dark:border-gray-300/30 dark:bg-gray-600/40 dark:hover:border-black",
                     "forced-colors:hover:bg-[CanvasText] forced-colors:hover:text-[Canvas]",
                   )}
                   initial={{ y: 150, opacity: 0 }}
