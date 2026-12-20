@@ -132,7 +132,7 @@ export default function HeroSection() {
 
           <div className="mt-5 flex flex-wrap gap-4">
             <Button
-              className="dark:shadow-primary gap-2 dark:shadow-[0_0_10px] forced-colors:border"
+              className="dark:shadow-primary gap-2 rounded-[0.625rem] dark:shadow-[0_0_10px] forced-colors:border"
               asChild
             >
               <a href="/Aymene_Bahmed_CV.pdf" target="_blank">
@@ -142,7 +142,7 @@ export default function HeroSection() {
             </Button>
 
             <Button
-              className="gap-2 forced-colors:border"
+              className="gap-2 rounded-[0.625rem] forced-colors:border"
               variant="secondary"
               asChild
             >
