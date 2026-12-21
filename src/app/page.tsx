@@ -8,11 +8,11 @@ export default function Home() {
     <>
       <HeroSection />
       <div className="border-primary border-b"></div>
+      <ProjectsSection />
+      <div className="border-primary border-b"></div>
       <AboutMeSection />
       <div className="border-primary border-b"></div>
       <ToolsSection />
-      <div className="border-primary border-b"></div>
-      <ProjectsSection />
     </>
   );
 }

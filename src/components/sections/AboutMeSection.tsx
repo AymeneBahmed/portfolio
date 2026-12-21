@@ -1,5 +1,7 @@
 "use client";
 
+import { DotGridPattern } from "../DotGridPattern";
+import { InteractiveGrid } from "../InteractiveGrid";
 import { Card, CardContent, CardHeader } from "../ui/card";
 import { motion, stagger, Variants } from "motion/react";
 
@@ -74,13 +76,11 @@ export default function AboutMeSection() {
       className="bg-muted/20 text-foreground transparency-reduce:dark:bg-[#03050B] transparency-reduce:bg-white relative flex min-h-[82dvh] flex-col items-center justify-center gap-8 overflow-hidden p-12 md:px-16 [@media(min-height:62.5rem)_and_(min-width:31.25rem)]:h-auto [@media(min-height:62.5rem)_and_(min-width:31.25rem)]:min-h-190"
       id="about-me"
     >
-      {/* Ambient Aurora Glows - 100% static, zero performance cost */}
-      <div className="transparency-reduce:hidden pointer-events-none absolute inset-0 -z-10 select-none">
-        {/* Soft Indigo/Primary glow drifting from the top left behind the card */}
-        <div className="bg-primary/5 absolute -top-20 -left-20 size-125 rounded-full blur-[130px]" />
+      <DotGridPattern />
 
-        {/* Soft Cyan/Secondary glow escaping out of the bottom right */}
-        <div className="bg-primary/5 absolute -right-20 -bottom-32 size-150 rounded-full blur-[130px]" />
+      {/* Hide for small screens as an optimization */}
+      <div className="absolute inset-0 -z-10 hidden motion-safe:not-forced-colors:sm:block motion-safe:not-forced-colors:pointer-fine:block">
+        <InteractiveGrid />
       </div>
 
       <motion.h1

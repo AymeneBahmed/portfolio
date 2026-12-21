@@ -37,11 +37,13 @@ export default function ToolsSection() {
       className="relative flex min-h-dvh flex-col items-center justify-evenly gap-20 py-8 sm:py-12 lg:min-h-auto"
       id="tools"
     >
-      <DotGridPattern />
+      {/* Ambient Aurora Glows - 100% static, zero performance cost */}
+      <div className="transparency-reduce:hidden pointer-events-none absolute inset-0 -z-10 select-none">
+        {/* Soft Indigo/Primary glow drifting from the top left behind the card */}
+        <div className="bg-primary/5 absolute -top-20 -left-20 size-125 rounded-full blur-[130px]" />
 
-      {/* Hide for small screens as an optimization */}
-      <div className="absolute inset-0 -z-10 hidden motion-safe:not-forced-colors:sm:block motion-safe:not-forced-colors:pointer-fine:block">
-        <InteractiveGrid />
+        {/* Soft Cyan/Secondary glow escaping out of the bottom right */}
+        <div className="bg-primary/5 absolute -right-20 -bottom-32 size-150 rounded-full blur-[130px]" />
       </div>
 
       <motion.h1
