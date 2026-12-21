@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import CustomizationButton from "./ColorCustomizationButton";
 
-const navLinks = ["about me", "tools", "projects"];
+const navLinks = ["projects", "about me", "tools"];
 
 export default function Navbar() {
   const [shouldShowVerticalNavbar, setShouldShowVerticalNavbar] =
@@ -140,14 +140,14 @@ function NavLink({
   return (
     <a
       className={cn(
-        "group hover:text-primary font-semibold capitalize underline-offset-8 transition-colors duration-300",
+        "group hover:text-primary font-semibold underline-offset-8 transition-colors duration-300",
         className,
       )}
       href={href}
     >
       <div className="relative flex items-center">
+        <span className="inline-block first-letter:uppercase">{text}</span>
         <div className="bg-primary absolute -bottom-0.75 left-0 h-0.5 w-0 rounded-full transition-[width] group-hover:w-full forced-colors:bg-[LinkText]"></div>
-        {text}
       </div>
     </a>
   );
