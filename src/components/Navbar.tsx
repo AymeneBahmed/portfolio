@@ -46,7 +46,7 @@ export default function Navbar() {
 
         <div
           className={cn(
-            "hidden w-[30%] cursor-pointer flex-nowrap justify-between text-lg min-[62.5rem]:flex",
+            "hidden h-full w-[30%] flex-nowrap justify-between text-lg min-[62.5rem]:flex",
             "forced-colors:min-w-92 forced-colors:gap-15 forced-colors:text-[LinkText] min-[51.25rem]:forced-colors:flex",
           )}
         >
@@ -55,6 +55,7 @@ export default function Navbar() {
               key={link}
               href={`#${link.length > 1 ? link.split(" ").join("-") : link}`}
               text={link}
+              className="grid h-full place-content-center"
             />
           ))}
         </div>
@@ -139,13 +140,15 @@ function NavLink({
   return (
     <a
       className={cn(
-        "group hover:text-primary relative font-semibold capitalize underline-offset-8 transition-colors duration-300",
+        "group hover:text-primary font-semibold capitalize underline-offset-8 transition-colors duration-300",
         className,
       )}
       href={href}
     >
-      <div className="bg-primary absolute -bottom-0.75 left-0 h-0.5 w-0 rounded-full transition-[width] group-hover:w-full forced-colors:bg-[LinkText]"></div>
-      {text}
+      <div className="relative flex items-center">
+        <div className="bg-primary absolute -bottom-0.75 left-0 h-0.5 w-0 rounded-full transition-[width] group-hover:w-full forced-colors:bg-[LinkText]"></div>
+        {text}
+      </div>
     </a>
   );
 }
